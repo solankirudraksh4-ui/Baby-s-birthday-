@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Sharanya 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff9ecb;
+  --blush:#ffd6e8;
+  --lavender:#e6d6ff;
+  --peach:#ffe5d4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Quicksand',sans-serif;}
+body{
+  overflow-x:hidden;
+  background:linear-gradient(-45deg,#ffd6e8,#ffe5d4,#e6d6ff,#fff0f6);
+  background-size:400% 400%;
+  animation:bgFlow 18s ease infinite;
+  color:#6a4e5e;
+}
+
+@keyframes bgFlow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+section{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:40px 20px;
+  position:relative;
+}
+
+.card{
+  background:rgba(255,255,255,0.35);
+  backdrop-filter:blur(20px);
+  border-radius:35px;
+  padding:40px;
+  max-width:850px;
+  box-shadow:0 0 60px rgba(255,182,193,0.6);
+  position:relative;
+  z-index:2;
+}
+
+/* Princess Heading */
+.hero-name{
+  font-family:'Pacifico',cursive;
+  font-size:3rem;
+  color:#ff6fa5;
+  text-shadow:0 0 20px white,0 0 40px #ffb6d9;
+  position:relative;
+}
+
+/* Crown */
+.crown{
+  position:absolute;
+  top:-40px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:2rem;
+  animation:floatCrown 3s ease-in-out infinite;
+}
+
+@keyframes floatCrown{
+  0%,100%{transform:translateX(-50%) translateY(0);}
+  50%{transform:translateX(-50%) translateY(-10px);}
+}
+
+/* Angel Wings */
+.wings{
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:3rem;
+  opacity:0.3;
+  filter:blur(2px);
+}
+
+/* Sparkles */
+.sparkle{
+  position:absolute;
+  width:5px;
+  height:5px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 10px white,0 0 20px pink;
+  animation:twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0.2;}
+  50%{opacity:1;}
+}
+
+/* Tulips */
+.tulip{
+  position:absolute;
+  width:35px;
+  animation:floatTulip 15s linear infinite;
+}
+@keyframes floatTulip{
+  0%{transform:translateY(110vh) rotate(0deg);}
+  100%{transform:translateY(-10vh) rotate(360deg);}
+}
+
+/* Button */
+button{
+  padding:15px 35px;
+  border:none;
+  border-radius:50px;
+  background:var(--pink);
+  color:white;
+  font-size:1.1rem;
+  box-shadow:0 0 25px #ffb6d9;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 40px #ff69b4;
+}
+
+/* Popup */
+.popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  padding:30px;
+  border-radius:30px;
+  box-shadow:0 0 50px pink;
+  display:none;
+  z-index:999;
+}
+
+/* Fairy Dust Cursor */
+.fairy{
+  position:fixed;
+  width:8px;
+  height:8px;
+  background:white;
+  border-radius:50%;
+  pointer-events:none;
+  box-shadow:0 0 10px white,0 0 20px pink;
+  animation:fadeOut 1s forwards;
+}
+@keyframes fadeOut{
+  to{opacity:0;transform:scale(2);}
+}
+
+/* Parallax Garden */
+.garden{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:150px;
+  background:linear-gradient(to top,#ffb6d9,#ffd6e8,transparent);
+  z-index:1;
+}
+
+/* Jewel Music Button */
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff,#ffb6d9);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 30px pink;
+  font-size:1.5rem;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Sparkles Generator -->
+<script>
+for(let i=0;i<80;i++){
+  const s=document.createElement("div");
+  s.className="sparkle";
+  s.style.top=Math.random()*100+"%";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDuration=(2+Math.random()*3)+"s";
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- Tulip Generator -->
+<script>
+function createTulip(){
+  const tulip=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  tulip.setAttribute("viewBox","0 0 64 64");
+  tulip.classList.add("tulip");
+  tulip.style.left=Math.random()*100+"%";
+  tulip.innerHTML=`
+  <path d="M32 2 C20 20,20 20,32 40 C44 20,44 20,32 2Z" fill="#ff9ecb"/>
+  <rect x="29" y="40" width="6" height="20" fill="#6fcf97"/>
+  `;
+  document.body.appendChild(tulip);
+  setTimeout(()=>tulip.remove(),15000);
+}
+setInterval(createTulip,2000);
+</script>
+
+<!-- Fairy Dust -->
+<script>
+document.addEventListener("mousemove",e=>{
+  const fairy=document.createElement("div");
+  fairy.className="fairy";
+  fairy.style.left=e.clientX+"px";
+  fairy.style.top=e.clientY+"px";
+  document.body.appendChild(fairy);
+  setTimeout(()=>fairy.remove(),1000);
+});
+</script>
+
+<section>
+<div class="card">
+<div class="crown">👑</div>
+<div class="wings">🪽🪽</div>
+<h1 class="hero-name">Happy Birthday My Babyy 🎀✨</h1>
+<p>To the most magical 5’2 fairy in my world 💕</p>
+<br>
+<button onclick="showSurprise()">Click Me Bubu 🥺✨</button>
+</div>
+<div class="garden"></div>
+</section>
+
+<div class="popup" id="popup">
+You are my favorite notification, my favorite smile, my favorite everything 💕
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7d1b1e2f3a.mp3?filename=romantic-piano-11000.mp3">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<script>
+function showSurprise(){
+  document.getElementById("popup").style.display="block";
+}
+
+function toggleMusic(){
+  const music=document.getElementById("bgMusic");
+  if(music.paused){music.play();}
+  else{music.pause();}
+}
+</script>
+
+</body>
+</html>
